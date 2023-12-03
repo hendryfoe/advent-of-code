@@ -129,13 +129,30 @@ function calculateAllGames(gameSummaries) {
   return total;
 }
 
-function solve(data) {
+function solvePartOne(testCases) {
+  return sumGamesNumber(getGamesNumber(testCases));
+}
+
+function solvePartTwo(testCases) {
+  return calculateAllGames(getGameSummaries(testCases));
+}
+
+function solve(simpleTestCases, fullTestCases) {
   return {
-    partOne: sumGamesNumber(getGamesNumber(data)),
-    partTwo: calculateAllGames(getGameSummaries(data))
+    partOne: {
+      simple: solvePartOne(simpleTestCases),
+      full: solvePartOne(fullTestCases)
+    },
+    partTwo: {
+      simple: solvePartTwo(simpleTestCases),
+      full: solvePartTwo(fullTestCases)
+    }
   };
 }
 
-const data = Utils.getTestCases('./test-cases-2.txt');
+const simpleTestCases = Utils.getTestCases('./test-cases-1.txt');
+const fullTestCases = Utils.getTestCases('./test-cases-2.txt');
 
-console.log(JSON.stringify(solve(data), null, 2));
+const result = JSON.stringify(solve(simpleTestCases, fullTestCases), null, 2);
+
+console.log(result);
